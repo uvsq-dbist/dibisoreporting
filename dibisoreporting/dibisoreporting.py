@@ -471,6 +471,7 @@ $postscript_mode = $dvi_mode = 0;
                 viz = viz_class(**params, **self.kwargs)
                 # Fetch the data and get the stats
                 stats = viz.fetch_data()
+                print(f"fetching {viz_type} data")
                 # Generate the figure
                 fig = viz.get_figure()
 
@@ -481,21 +482,21 @@ $postscript_mode = $dvi_mode = 0;
                     file_name = re.sub( '(?<!^)(?=[A-Z])', '_', viz_class.__name__).lower()
 
                 # Save the figure
-                # the figure format is tex or bib: save the string directly in a file
-                if viz_class.figure_file_extension in ["tex", "bib"]:
+                # the figure format is tex, bib or html : save the string directly in a file
+                if viz_class.figure_file_extension in ["tex", "bib", "html"]:
                     file_name += "." + viz_class.figure_file_extension
                     output_file = join(self.fig_dir_path, file_name)
-                    with open(output_file, "w") as f:
+                    with open(output_file, "w", encoding='utf-8') as f:
                         f.write(fig)
-                # the figure format is pdf: save with plotly method
+                    print(fig) 
+                    print(f"{file_name} saved to {self.fig_dir_path} folder")
+                # the figure format is png : save with plotly method
                 else:
-                    file_name += ".pdf"
+                    file_name += ".png"
                     output_file = join(self.fig_dir_path, file_name)
-                    fig.write_image(output_file)
-
-                    # Fix PDF export if necessary
-                    if viz_type == "CollaborationMap":
-                        fix_plotly_pdf_export(join(self.fig_dir_path, file_name))
+                    fig.write_image(output_file, scale=2)
+                    fig.show()
+                    print(f"{file_name} saved to {self.fig_dir_path} folder") 
 
                 # if there is info from the plot, save it in the macro [name]info
                 if "info" in stats.keys():
@@ -520,7 +521,7 @@ $postscript_mode = $dvi_mode = 0;
         self.macros.append("")
         macros_text = '\n'.join(self.macros)
 
-        with open(join(self.root_path, "names_and_macros.tex"), 'w') as f:
+        with open(join(self.root_path, "names_and_macros.tex"), 'w', encoding='utf-8') as f:
             f.write(macros_text)
 
         # get the main tex file

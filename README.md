@@ -1,3 +1,35 @@
+# Fork info
+
+Copie de la bibliothèque [dibisoreporting](https://github.com/dibiso-upsaclay/dibisoreporting) pour adaptation locale.
+
+branche main -> traque le repo d'origine (DiBISO/Université Paris-Saclay)  
+branche dbist -> modifications effectuées par l'équipe de la DBIST/UVSQ.
+
+## Changements
+
+1. format des figures produites : passage de tex à html et de pdf à png
+2. ajout de quelques lignes pour faciliter le debugging avec un notebook
+3. encodage utf-8 explicite lorsque nécessaire
+4. Pour des raisons de configuration locale d'environnement de travail (= Windows), les versions des bibliothèques plotly et kaleido ont dû être modifiées à la fois pour dibisoplot et dibisoreporting. La configuration suivante fonctionne sans dommage apparent : 
+- plotly 6.3.1
+- kaleido 1.1.0 
+- openalex-analysis 0.15.2, malgré une erreur de compatibilité avec kaleido signalée par pip, sans conséquence
+Les fichiers requirements.txt et pyproject.toml ont été mis à jour en conséquence.
+
+## TO DO
+
+- [ ] déLaTeXiser = supprimer les références à LaTeX dans les fonctions type fallback
+- [ ] supprimer la partie sur la génération du rapport propremend dite = passe désormais par un wrapper python + templates jinja
+- [ ] suppression des github workflows ?
+
+
+---
+
+Original description below
+
+---
+
+
 # DiBISO reporting
 
 A Python library for generating bibliometric reports, developed at the [DiBISO](https://www.bibliotheques.universite-paris-saclay.fr/en/department-libraries-information-and-open-science-dibiso-and-its-missions).

@@ -1,5 +1,4 @@
-dibisoplot>=0.9
+dibisoplot @ git+https://github.com/uvsq-dbist/dibisoplot.git@dbist
 requests
 pdfCropMargins
 pypdf
-kaleido==0.2.1
