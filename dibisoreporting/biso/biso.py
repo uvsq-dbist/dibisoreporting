@@ -135,17 +135,10 @@ class Biso(DibisoReporting):
             year: int | None = None,
             entity_acronym: str = "",
             entity_full_name: str = "",
-            latex_main_file_path: str | None = None,
-            latex_main_file_url: str | None = None,
-            latex_biblio_file_path: str | None = None,
-            latex_biblio_file_url: str | None = None,
-            latex_template_path: str | None = None,
-            latex_template_url: str | None = None,
             max_entities: int | None = 1000,
             max_plotted_entities: int = 25,
             plot_main_color: str | None = None,
             root_path: str | None = None,
-            watermark_text: str = "",
             **kwargs
     ):
         """
@@ -159,30 +152,6 @@ class Biso(DibisoReporting):
         :type entity_acronym: str
         :param entity_full_name: The full name of the entity.
         :type entity_full_name: str
-        :param latex_main_file_path: Path to a single LaTeX main file. This file is the one to use to compile the
-            report. It will copy the main file to root_path. Default to None. If None, doesn't try getting the main file
-            from the path. If both latex_main_file_path and latex_main_file_url are not None, the library will first try
-            to get the main file from the path.
-        :type latex_main_file_path: str | None, optional
-        :param latex_main_file_url: URL to download a single LaTeX main file. It will download the file directly
-            to root_path. Default to None. If None, doesn't try getting the main file from the URL.
-        :type latex_main_file_url: str | None, optional
-        :param latex_biblio_file_path: Path to a single LaTeX biblio file. This file is the one to use to compile the
-            bibliography. It will copy the biblio file to root_path. Default to None. If None, doesn't try getting the
-            biblio file from the path. If both latex_biblio_file_path and latex_biblio_file_url are not None, the
-            library will first try to get the biblio file from the path.
-        :type latex_biblio_file_path: str | None, optional
-        :param latex_biblio_file_url: URL to download a single LaTeX biblio file. It will download the file directly
-            to root_path. Default to None. If None, doesn't try getting the biblio file from the URL.
-        :type latex_biblio_file_url: str | None, optional
-        :param latex_template_path: Path to the LaTeX template files. It will copy the templates files to root_path.
-            Default to None. If None, doesn't try getting the template from the path. If both latex_template_path and
-            latex_template_url are not None, the library will first try to get the template from the path.
-        :type latex_template_path: str | None, optional
-        :param latex_template_url: URL to a GitHub repository containing the template. It will get the latest repository
-            release and extract it to get the template files. Default to None. If None, doesn't try getting the template
-            from the URL.
-        :type latex_template_url: str | None, optional
         :param max_entities: Default maximum number of entities used to create the plot. Default 1000.
             Set to None to disable the limit. This value limits the number of queried entities when doing analysis.
             For example, when creating the collaboration map, it limits the number of works to query from HAL to extract the
@@ -194,19 +163,11 @@ class Biso(DibisoReporting):
         :type plot_main_color: str, optional
         :param root_path: Path to the root directory where the report and figures will be generated.
         :type root_path: str
-        :param watermark_text: The text to be used as a watermark in the report. Default to "" (no watermark).
-        :type watermark_text: str
         """
 
         super().__init__(
             entity_id,
             year,
-            latex_main_file_path=latex_main_file_path,
-            latex_main_file_url=latex_main_file_url,
-            latex_biblio_file_path=latex_biblio_file_path,
-            latex_biblio_file_url=latex_biblio_file_url,
-            latex_template_path=latex_template_path,
-            latex_template_url=latex_template_url,
             max_entities=max_entities,
             max_plotted_entities=max_plotted_entities,
             plot_main_color=plot_main_color,
@@ -217,7 +178,6 @@ class Biso(DibisoReporting):
             entity_acronym = str(entity_id)
         self.entity_acronym = entity_acronym
         self.entity_full_name = entity_full_name
-        self.watermark_text = watermark_text
 
         self.data_fetch_date = datetime.now().strftime("%d/%m/%Y")
 
@@ -275,17 +235,6 @@ class Biso(DibisoReporting):
         coll_exists = requests.get(url).json().get('response',{}).get('numFound', 0) > 0
         if not coll_exists:
             logging.warning(f"Collection ID {self.entity_id} does not exist in HAL.")
-
-        self.add_marco("reportyear", escape_for_latex(str(self.year)))
-        self.add_marco("halcollectionid", escape_for_latex(self.entity_id))
-        self.add_marco("labacronym", escape_for_latex(self.entity_acronym))
-        self.add_marco("labfullname", escape_for_latex(self.entity_full_name))
-        self.add_marco("datafetchdate", escape_for_latex(self.data_fetch_date))
-        self.add_marco("watermarktext", escape_for_latex(self.watermark_text))
-        self.macros.append("")
-        self.add_marco("dibisoplotversion", escape_for_latex(dibisoplot_version))
-        self.add_marco("dibisoreportingversion", escape_for_latex(dibisoreporting_version))
-        self.macros.append("")
 
         super().generate_report(visualizations_to_make, import_default_visualizations)
 

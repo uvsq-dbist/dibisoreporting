@@ -7,13 +7,13 @@ branche dbist -> modifications effectuées par l'équipe de la DBIST/UVSQ.
 
 ## Changements
 
-1. format des figures produites : passage de tex à html et de pdf à png
-2. ajout de quelques lignes pour faciliter le debugging avec un notebook
-3. encodage utf-8 explicite lorsque nécessaire
-4. Pour des raisons de configuration locale d'environnement de travail (= Windows), les versions des bibliothèques plotly et kaleido ont dû être modifiées à la fois pour dibisoplot et dibisoreporting. La configuration suivante fonctionne sans dommage apparent : 
+1. Format des figures produites : passage de .tex à .html et de .pdf à .png
+2. Ajout de quelques lignes pour faciliter le debugging à partir d'un notebook => commented-out par défaut
+3. Encodage utf-8 explicite lorsque nécessaire
+4. Pour des raisons d'environnement de travail local (= Windows sans accès au sous-système Linux), les versions des bibliothèques plotly et kaleido ont dû être modifiées à la fois pour *dibisoplot* et *dibisoreporting*. La configuration suivante fonctionne sans dommage apparent : 
 - plotly 6.3.1
-- kaleido 1.1.0 
-- openalex-analysis 0.15.2, malgré une erreur de compatibilité avec kaleido signalée par pip, sans conséquence
+- kaleido 1.2.0 
+- openalex-analysis 0.15.2, malgré une erreur de compatibilité avec cette version de kaleido, sans conséquence notable.  
 Les fichiers requirements.txt et pyproject.toml ont été mis à jour en conséquence.
 
 ## TO DO

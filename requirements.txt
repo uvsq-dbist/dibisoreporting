@@ -1,4 +1,2 @@
 dibisoplot @ git+https://github.com/uvsq-dbist/dibisoplot.git@dbist
 requests
-pdfCropMargins
-pypdf
