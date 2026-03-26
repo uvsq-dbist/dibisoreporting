@@ -246,13 +246,15 @@ class DibisoReporting:
                     # fig.show()
                     print(f"{file_name} saved to {self.fig_dir_path} folder") 
 
-        # remplace le fichier de macros tex par un json généré à partir des arguments passés au lancement du script 
+        # remplace le fichier de macros tex par un json généré à partir des arguments passés au lancement du script ou leurs valeurs par défaut
         metadata = {
                 "reportyear": str(self.year),
                 "halcollectionid": self.entity_id,
                 "labacronym": self.entity_acronym or self.entity_id,
                 "labfullname": self.entity_full_name,
-                "datafetchdate": self.data_fetch_date
+                "datafetchdate": self.data_fetch_date,
+                "max_entities": self.max_entities,
+                "max_plotted_entities": self.max_plotted_entities,
         }
 
         dir_path = Path(self.root_path)
@@ -262,4 +264,3 @@ class DibisoReporting:
             json.dump(metadata, f, indent=4, ensure_ascii=False)
         
         print(f"Metadata JSON written to {metadata_file}")
-

@@ -57,7 +57,7 @@ class Biso(DibisoReporting):
     default_visualizations =  {
         "AnrProjects": [
             {
-                "max_plotted_entities": 20
+                "max_plotted_entities": 40
             }
         ],
         "Chapters": [{}],
@@ -90,7 +90,7 @@ class Biso(DibisoReporting):
         ],
         "EuropeanProjects": [
             {
-                "max_plotted_entities": 20
+                "max_plotted_entities": 40
             }
         ],
         "Journals": [
@@ -117,12 +117,12 @@ class Biso(DibisoReporting):
         ],
         "PrivateSectorCollaborations": [
             {
-                "max_plotted_entities": 35
+                "max_plotted_entities": 40
             }
         ],
         "WorksBibtex": [
             {
-                "max_plotted_entities": 1000
+                # "max_plotted_entities": 1000
             }
         ],
         "WorksType": [{}],
@@ -136,7 +136,7 @@ class Biso(DibisoReporting):
             entity_acronym: str = "",
             entity_full_name: str = "",
             max_entities: int | None = 1000,
-            max_plotted_entities: int = 25,
+            max_plotted_entities: int = 50,
             plot_main_color: str | None = None,
             root_path: str | None = None,
             **kwargs
